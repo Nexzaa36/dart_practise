@@ -9,20 +9,23 @@
 // Square area: 16
 
 void main() {
+  Rectangle r = Rectangle();
+  print(r.calculateArea(10, 5));
+
   Square s = Square();
-  s.calculateArea(5);
+  print(s.calculateArea(4));
 }
 
 abstract class Shape {
   double calculateArea(double parm1, [double parm2]);
 }
 
-// class Rectangle extends Shape {
-//   @override
-//   double calculateArea(double parm1, double parm2) {
-//     return parm1 * parm2;
-//   }
-// }
+class Rectangle extends Shape {
+  @override
+  double calculateArea(double parm1, [double parm2 = 0]) {
+    return parm1 * parm2;
+  }
+}
 
 class Square extends Shape {
   @override
