@@ -562,40 +562,301 @@
 //   }
 // }
 
+// class Animal {
+//   void eat() {
+//     print("Eating Food ");
+//   }
+// }
+
+// class Dog implements Animal {
+//   @override
+//   void eat() {
+//     print("Dog is Eating");
+//   }
+
+//   void bark() {
+//     print("Dog is barking");
+//   }
+// }
+
+// class Puppies implements Dog {
+//   @override
+//   void eat() {
+//     print("Eating Food ");
+//   }
+
+//   @override
+//   void bark() {
+//     print("Puppies are barking");
+//   }
+// }
+
+// void main() {
+//   Puppies p1 = Puppies();
+
+//   p1.eat();
+//   p1.bark();
+// }
+
+// import 'dart:io';
+
+// void main() {
+//   print("Enter 1st number :-");
+
+//   int a = int.parse(stdin.readLineSync()!);
+//   print("Enter 2nd number ");
+//   int b = int.parse(stdin.readLineSync()!);
+
+//   do {
+//     print(a + b);
+//     a--;
+//     b--;
+//   } while (a != 0 && b != 0);
+// }
+
+// class Student {
+//   String? name;
+//   int? age;
+
+//   Student(this.name, this.age);
+
+//   void display() {
+//     print(name);
+//     print(age);
+//   }
+// }
+
+// void main() {
+//   Student s1 = Student("Ayush", 20);
+
+//   s1.display();
+// }
+
+//encapsulation
+// class BankAccount {
+//   double _balance = 1000;
+
+//   double get getBalance {
+//     return _balance;
+//   }
+
+//   void deposit(double amount) {
+//     if (amount > 0) => _balance += amount;
+//   }
+// }
+
+// void main() {
+//   BankAccount bank = BankAccount();
+
+//   bank.deposit(5000);
+
+//   print(bank.getBalance);
+// }
+
+// class Student {
+//   String? name;
+//   int? age;
+
+//   void display() {
+//     print("$name $age");
+//   }
+// }
+
+// void main() {
+//   Student()
+//     ..name = "Ayush"
+//     ..age = 20
+//     ..display();
+// }
+
+// Check whether a number is an Armstrong number.
+
+// // 153 = 1*1*1 + 5 * 5 * 5 + 3*3*3= 1+125+27 = 153
+// import 'dart:io';
+
+// void main(){
+
+//   int n=4;
+//   for(int i=1; i<=n; i++){
+//     // /spaces
+//     for(int j=1;j<=i; j++){
+//       stdout.write(" ");
+//     }
+//     for(int k=1; k<=n; k++){
+//       stdout.write("*");
+//     }
+//     stdout.write("\n");
+//   }
+// }
+
+// Future<void> main() async {
+//   var a;
+//   try {
+//     await Future.wait([
+//       Future.value("my"),
+//       Future.value("goal"),
+//       Future.value("postive"),
+//     ]).then((store_info) {
+//       print(store_info);
+//       a = store_info;
+//     });
+//   } catch (e) {
+//     print("error obtained $e");
+//   }
+
+//   print(a);
+// }
+
+// (String, int ,bool,double) getUser() => ('Asha', 24,true,10.1);
+// void main() {
+//  final (name, age ,num,val) = getUser();
+//  print('$name is $age');
+// }
+
+// void main() {
+//   var car = ["bmw", "audi", 1, 4];
+//   print(car[1]);
+// }
+
+// void main() {
+//   var car = ("bmw", "audi", 1, 4);
+
+//   print(car.$1);
+// }
+
+// void main() {
+// //  final (x, y) = (10, 20);
+// //  print(x + y);
+
+//  final value = 2;
+//  switch (value) {
+//  case 1:
+//  print('One');
+//  case 2:
+//  print('Two');
+//  default:
+//  print('Other');
+//  }
+// }
+
+// sealed class Result {}
+
+// class Success extends Result {
+//   final String data;
+//   Success(this.data);
+// }
+
+// class Failure extends Result {
+//   final String message;
+//   Failure(this.message);
+// }
+
+// void handleResult(Result result) {
+//   switch (result) {
+//     case Success(data: var value):
+//       print("Success: $value");
+
+//     case Failure(message: var error):
+//       print("Error: $error");
+//   }
+// }
+
+// void main() {
+//   Result result = Success("Login Successful");
+
+//   handleResult(result);
+// }
+
+// class Greeter {
+//  String call(String name) => 'Hello $name';
+// }
+// void main() {
+//  final greet = Greeter();
+//  print(greet('Asha'));
+// }
+
+// class User {
+//   late String name;
+
+//   User(this.name) {
+//     print(name);
+//   }
+// }
+
+// void main() {
+//   User u = User("raman");
+// }
+
+// class InsufficientBalanceException implements Exception {
+//   final String message;
+
+//   InsufficientBalanceException(this.message);
+
+//   @override
+//   String toString() => message;
+// }
+
+// void withdraw(double balance, double amount) {
+//   if (amount > balance) {
+//     throw InsufficientBalanceException('Not enough balance');
+//   }
+
+//   print("Withdrawal successful");
+//   print("Remaining balance: ${balance - amount}");
+// }
+
+// void main() {
+//   try {
+//     withdraw(5000, 7000);
+//   }
+
+//   catch (e) {
+//     print("Error: $e");
+//   }
+
+//   print("Program continues...");
+// }
+
+// class ageException implements Exception {
+//   final String data;
+
+//   ageException(this.data);
+
+//   @override
+//   String toString() => data;
+// }
+
+// void checkAge(int age) {
+//   if (age <= 0) {
+//     throw ageException("negavtive agee not allowed");
+//   }
+//   print(age);
+// }
+
+// void main() {
+//   try {
+//     checkAge(-10);
+//   } catch (error) {
+//     print("Errorrr: $error");
+//   }
+// }
+
 class Animal {
   void eat() {
-    print("Eating Food ");
+    print("Animal is eating");
   }
 }
 
-class Dog implements Animal {
-  @override
-  void eat() {
-    print("Dog is Eating");
-  }
-
+class Dog extends Animal {
   void bark() {
     print("Dog is barking");
   }
 }
 
-class Puppies implements Dog {
-  @override
-  void eat() {
-    print("Eating Food ");
-  }
-
-  @override
-  void bark() {
-    print("Puppies are barking");
-  }
-}
-
 void main() {
-  Puppies p1 = Puppies();
+  Animal animal = Dog();
 
-  p1.eat();
-  p1.bark();
+  Dog d = animal as Dog;
+
+  d.bark();
 }
-
-
