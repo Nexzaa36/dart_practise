@@ -2,8 +2,7 @@ void main() {
   int n = 15363;
   // 6 , 5 , 3, 1
   List<int> number = [];
-  int a;
-  int b;
+  
   int copy = n;
   int max = 0;
   int second_largest = 0;
