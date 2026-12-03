@@ -1,19 +1,30 @@
 // Create a Logger mixin and use it in two different classes.
-mixin logger {
-  String hola = "helooo";
-  void log_message(String data) {
-    print("message:- $data");
+mixin Logger {
+  String hola = "hellooo";
+
+  void logMessage(String data) {
+    print("Message: $data");
   }
 }
 
-class userlogs with logger {
+class UserLogs with Logger {
   void register() {
-    log_message("user registered success");
+    logMessage("User registered successfully");
+  }
+}
+
+class PaymentLogs with Logger {
+  void payment() {
+    logMessage("Payment completed successfully");
   }
 }
 
 void main() {
-  userlogs u1 = userlogs();
+  UserLogs u1 = UserLogs();
+  PaymentLogs p1 = PaymentLogs();
+
   print(u1.hola);
+
   u1.register();
+  p1.payment();
 }
