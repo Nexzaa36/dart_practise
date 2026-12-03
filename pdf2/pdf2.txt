@@ -1,0 +1,239 @@
+1)
+
+// Create a Student class with name, roll number, marks, and a method to display details.
+
+class Student {
+  int roll=0;
+  int marks=0;
+  String name ="guest";
+
+  void display(int roll, int marks, String name) {
+    print("{$roll}, {$marks}, {$name}");
+  }
+}
+
+void main() {
+  Student s = Student();
+  s.display(19, 200, "ramesh");
+}
+
+
+2)
+
+// Create a Rectangle class with length, width, and an area method.
+
+class Rectangle {
+  int length = 0;
+  int width = 0;
+
+  int area(int length, int width) {
+    print(length * width);
+    return 0;
+  }
+}
+
+void main() {
+  Rectangle r = Rectangle();
+  r.area(10, 20);
+}
+
+
+3)
+
+// Create a BankAccount class with deposit, withdraw, and balance validation.
+
+class BankAccount {
+  double _balance = 1000;
+
+  void deposit(int amount) {
+    if (amount > _balance) {
+      print("Amount is greater than balance ... kindly lower the amount");
+    }
+
+    else if (amount < _balance) {
+      _balance = _balance + amount;
+    }
+    print("balance after deposit is :- $_balance");
+  }
+
+  void withdraw(int amount) {
+
+     if (amount > _balance) {
+      print("Amount is greater than balance ... kindly lower the amount");
+    } 
+
+    else if (amount < _balance) {
+      _balance = _balance - amount;
+      print("balance after withdrwal is :- $_balance");
+    }
+  }
+
+  void checkBalance() {
+    print("current balance is :- $_balance");
+  }
+}
+
+void main() {
+  BankAccount bank = BankAccount();
+
+  bank.deposit(0);
+  bank.withdraw(2000);
+  bank.checkBalance();
+}
+
+
+3)
+// Create Vehicle and Car classes to demonstrate inheritance
+
+class Vehicle {
+  void start_engine() {
+    print("Engine Started !! ");
+  }
+  void stop_engine() {
+    print("Car stop");
+  }
+}
+
+class Car extends Vehicle {
+  @override
+  void start_engine() {
+    print("Car started");
+  }
+}
+
+void main() {
+  Car c1 = Car();
+
+  c1.start_engine();
+  c1.stop_engine();
+}
+
+
+4)
+// Create Vehicle and Car classes to demonstrate inheritance
+
+class Vehicle {
+  void start_engine() {
+    print("Engine Started !! ");
+  }
+  void stop_engine() {
+    print("Car stop");
+  }
+}
+
+class Car extends Vehicle {
+  @override
+  void start_engine() {
+    print("Car started");
+  }
+}
+
+void main() {
+  Car c1 = Car();
+
+  c1.start_engine();
+  c1.stop_engine();
+}
+
+
+5)
+
+// Create Payment, UpiPayment, and CardPayment to demonstrate abstraction and overriding.
+
+abstract class Payment() {
+  void pay();
+}
+
+class Upipayment extends Payment {
+  @override
+  void pay() {
+    print("UPI PAYMENT");
+  }
+}
+
+class CardPayment extends Payment {
+  @override
+  void pay() {
+    print("CARD PAYMENT");
+  }
+}
+
+void main() {
+  Upipayment p1 = Upipayment();
+  CardPayment c1 = CardPayment();
+
+  p1.pay();
+  c1.pay();
+}
+
+
+6)
+interface class Engine {
+  void engine() {
+    print("");
+  }
+}
+
+interface class Wheels {
+  void wheels() {
+    print("");
+  }
+}
+
+class Truck implements Engine, Wheels {
+  @override
+  void engine() {
+    print("Truct engine is running");
+  }
+
+  @override
+  void wheels() {
+    print("Truct Wheels are running");
+  }
+}
+
+void main() {
+  Truck t = Truck();
+  t.engine();
+  t.wheels();
+}
+
+
+7)
+class Employee {
+  double _salary = 100;
+  Employee(double salary) {
+    _salary = salary;
+  }
+  double get getSalary => _salary;
+}
+
+void main() {
+  Employee e1 = Employee(10000);
+
+  print(e1.getSalary);
+}
+
+
+8)
+
+mixin logger {
+  String hola = "helooo";
+  void log_message(String data) {
+    print("message:- $data");
+  }
+}
+
+class userlogs with logger {
+  void register() {
+    log_message("user registered success");
+  }
+}
+
+void main() {
+  userlogs u1 = userlogs();
+  print(u1.hola);
+  u1.register();
+}
+
+
